@@ -1,0 +1,14 @@
+# RoadGuard AI - Road Damage Dataset (RDD) YOLO Configuration
+# Compatible with RDD2022 classes: D00, D10, D20, D40
+
+path: ../dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 4
+names:
+  0: D00  # Longitudinal Cracks
+  1: D10  # Transverse Cracks
+  2: D20  # Alligator Cracks
+  3: D40  # Potholes

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Backend storage & database
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+backend/storage/annotated/*
+!backend/storage/annotated/.gitkeep
+backend/storage/reports/*
+!backend/storage/reports/.gitkeep
+backend/storage/videos/*
+*.db
+*.sqlite
+*.sqlite3
+
+# Model weights & datasets
+*.pt
+*.onnx
+!backend/weights/.gitkeep
+!training/weights/.gitkeep
+dataset/images/*
+!dataset/images/.gitkeep
+dataset/labels/*
+!dataset/labels/.gitkeep
+training/runs/*
+!training/runs/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: roadguard-ai-backend
+    runtime: python
+    rootDir: RoadGuard-AI/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: roadguard-storage
+      mountPath: /var/data/roadguard
+      sizeGB: 2
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:////var/data/roadguard/roadguard.db
+      - key: UPLOAD_DIR
+        value: /var/data/roadguard/uploads
+      - key: ANNOTATED_DIR
+        value: /var/data/roadguard/annotated
+      - key: REPORTS_DIR
+        value: /var/data/roadguard/reports
+      - key: ENABLE_DEMO_FALLBACK
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://your-vercel-app.vercel.app
